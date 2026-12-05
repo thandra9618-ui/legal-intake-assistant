@@ -1,0 +1,205 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NDA Builder</title><style>
+:root{--ink:#191919;--muted:#666;--line:#e3e3e3;--bg:#f7f7f5;--card:#fff;--accent:#1f4e79;--err:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#eee;--muted:#aaa;--line:#333;--bg:#161616;--card:#1f1f1f;--accent:#8fb8e8;--err:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:20px 16px 8px;max-width:1200px;margin:auto}h1{font-size:20px;margin:0}header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:16px;max-width:1200px;margin:auto;padding:12px 16px 40px}
+@media (max-width:820px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+input[type=checkbox]{width:auto;margin-right:6px}.chk{display:flex;align-items:center;font-weight:600;font-size:13px;margin:12px 0 4px}
+.errors{color:var(--err);font-size:13px;margin:12px 0 0;padding-left:18px}.doc h2{font-size:15px;margin:16px 0 4px;color:var(--accent)}
+.doc h1{font-size:18px;text-align:center;margin:0 0 8px}.doc p{margin:0}.meta{font-size:12px;color:var(--muted);margin-top:16px}
+button{margin-top:16px;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--card);font:inherit;cursor:pointer}
+</style></head><body>
+<header><h1>NDA Builder</h1><p>Answer the questions; clauses appear and disappear as you go. Template NDA v1.3.0 &middot; fictional firm, sample wording, not legal advice.</p></header>
+<main><section class="card"><form id="f"></form><ul class="errors" id="errs"></ul><button type="button" id="ex">Load example</button> <button type="button" id="dl">Download answers (JSON)</button></section>
+<section class="card doc" id="doc" aria-live="polite"></section></main>
+<script>// Same expression language and interview rules as docgen/expr.py + docgen/engine.py, for the browser interview.
+// Works in the browser (window.NDALogic) and in Node (module.exports) so tests can check parity with Python.
+(function (root) {
+  "use strict";
+
+  function tokenize(src) {
+    const re = /\s*(?:(\d+(?:\.\d+)?)|'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"|(==|!=|<=|>=|<|>|\(|\)|\[|\]|,|\{|\}|:)|([A-Za-z_]\w*))/y;
+    const out = [];
+    let m;
+    re.lastIndex = 0;
+    while (re.lastIndex < src.length) {
+      if (/^\s*$/.test(src.slice(re.lastIndex))) break;
+      m = re.exec(src);
+      if (!m) throw new Error(`cannot parse '${src}' at ${re.lastIndex}`);
+      if (m[1] !== undefined) out.push({ t: "num", v: Number(m[1]) });
+      else if (m[2] !== undefined) out.push({ t: "str", v: m[2] });
+      else if (m[3] !== undefined) out.push({ t: "str", v: m[3] });
+      else if (m[4] !== undefined) out.push({ t: "op", v: m[4] });
+      else out.push({ t: "id", v: m[5] });
+    }
+    return out;
+  }
+
+  // Recursive-descent parser -> closure. Precedence: ternary < or < and < not < comparison < postfix [..] < atom
+  function compile(src) {
+    const tk = tokenize(src);
+    let i = 0;
+    const peek = () => tk[i];
+    const isKw = (w) => tk[i] && tk[i].t === "id" && tk[i].v === w;
+    const isOp = (o) => tk[i] && tk[i].t === "op" && tk[i].v === o;
+    const expect = (o) => { if (!isOp(o)) throw new Error(`expected '${o}' in '${src}'`); i++; };
+
+    function ternary() {
+      const body = orExpr();
+      if (isKw("if")) { i++; const test = orExpr(); if (!isKw("else")) throw new Error("expected else"); i++; const alt = ternary();
+        return (e) => (truthy(test(e)) ? body(e) : alt(e)); }
+      return body;
+    }
+    function orExpr() { let l = andExpr(); while (isKw("or")) { i++; const a = l, b = andExpr(); l = (e) => truthy(a(e)) || truthy(b(e)); } return l; }
+    function andExpr() { let l = notExpr(); while (isKw("and")) { i++; const a = l, b = notExpr(); l = (e) => truthy(a(e)) && truthy(b(e)); } return l; }
+    function notExpr() { if (isKw("not")) { i++; const a = notExpr(); return (e) => !truthy(a(e)); } return comparison(); }
+    function comparison() {
+      const first = postfix();
+      const ops = [], rights = [];
+      for (;;) {
+        if (peek() && peek().t === "op" && ["==", "!=", "<", "<=", ">", ">="].includes(peek().v)) { ops.push(tk[i++].v); rights.push(postfix()); }
+        else if (isKw("in")) { i++; ops.push("in"); rights.push(postfix()); }
+        else if (isKw("not") && tk[i + 1] && tk[i + 1].v === "in") { i += 2; ops.push("not in"); rights.push(postfix()); }
+        else break;
+      }
+      if (!ops.length) return first;
+      return (e) => {
+        let left = first(e);
+        for (let k = 0; k < ops.length; k++) {
+          const right = rights[k](e);
+          if (!cmp(ops[k], left, right)) return false;
+          left = right;
+        }
+        return true;
+      };
+    }
+    function postfix() {
+      let a = atom();
+      while (isOp("[")) { i++; const key = ternary(); expect("]"); const obj = a; a = (e) => { const o = obj(e); return o == null ? null : (o[key(e)] ?? null); }; }
+      return a;
+    }
+    function atom() {
+      const t = tk[i++];
+      if (!t) throw new Error(`unexpected end of '${src}'`);
+      if (t.t === "num" || t.t === "str") return () => t.v;
+      if (t.t === "id") {
+        if (t.v === "True" || t.v === "true") return () => true;
+        if (t.v === "False" || t.v === "false") return () => false;
+        if (t.v === "None") return () => null;
+        return (e) => (e[t.v] === undefined ? null : e[t.v]);
+      }
+      if (t.v === "(") { const a = ternary(); expect(")"); return a; }
+      if (t.v === "[") { const items = []; while (!isOp("]")) { items.push(ternary()); if (isOp(",")) i++; } i++; return (e) => items.map((f) => f(e)); }
+      if (t.v === "{") { const pairs = []; while (!isOp("}")) { const k = ternary(); expect(":"); pairs.push([k, ternary()]); if (isOp(",")) i++; } i++;
+        return (e) => Object.fromEntries(pairs.map(([k, v]) => [k(e), v(e)])); }
+      throw new Error(`unexpected '${t.v}' in '${src}'`);
+    }
+    const fn = ternary();
+    if (i !== tk.length) throw new Error(`unexpected '${tk[i].v}' in '${src}'`);
+    return fn;
+  }
+
+  function truthy(v) { return !(v === null || v === undefined || v === false || v === 0 || v === "" || (Array.isArray(v) && v.length === 0)); }
+  function cmp(op, a, b) {
+    switch (op) {
+      case "==": return a === b; case "!=": return a !== b;
+      case "in": return Array.isArray(b) ? b.includes(a) : (typeof b === "string" && typeof a === "string" ? b.includes(a) : false);
+      case "not in": return Array.isArray(b) ? !b.includes(a) : false;
+    }
+    if (a === null || b === null || typeof a !== typeof b) return false;   // mirrors Python's TypeError -> False
+    return op === "<" ? a < b : op === "<=" ? a <= b : op === ">" ? a > b : a >= b;
+  }
+  const cache = new Map();
+  function evaluate(src, env) { if (!cache.has(src)) cache.set(src, compile(src)); const v = cache.get(src)(env); return v; }
+
+  function defaultFor(q, env) {
+    if (q.default_from) { const m = q.default_from.map[env[q.default_from.field]]; return m === undefined ? null : m; }
+    return q.default === undefined ? null : q.default;
+  }
+
+  function resolve(t, answers) {
+    const env = { firm: t.firm }, errors = [], visible = [];
+    for (const q of t.questions) {
+      if (q.show_if && !truthy(evaluate(q.show_if, env))) { env[q.id] = null; continue; }
+      visible.push(q.id);
+      let v = answers[q.id] !== undefined ? answers[q.id] : defaultFor(q, env);
+      if (q.required && (v === null || v === "")) errors.push(`'${q.label}' is required`);
+      if (q.type === "number" && v !== null && v !== "") {
+        v = parseInt(v, 10);
+        if ((q.min !== undefined && v < q.min) || (q.max !== undefined && v > q.max)) errors.push(`'${q.label}' must be between ${q.min} and ${q.max}`);
+      }
+      if (q.type === "choice" && v !== null && !q.options.includes(v)) errors.push(`'${q.label}': '${v}' is not an option`);
+      env[q.id] = v;
+    }
+    for (const val of t.validations || []) if (!truthy(evaluate(val.rule, env))) errors.push(val.message);
+    for (const [k, expr] of Object.entries(t.computed || {})) env[k] = evaluate(expr, env);
+    return { env, errors, visible };
+  }
+
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function show(v) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v)); return m ? `${parseInt(m[3], 10)} ${MONTHS[parseInt(m[2], 10) - 1]} ${m[1]}` : String(v); }
+
+  function assemble(t, answers) {
+    const { env, errors, visible } = resolve(t, answers);
+    if (errors.length) return { ok: false, errors, visible };
+    const clauses = [];
+    for (const c of t.clauses) {
+      if (c.include_if && !truthy(evaluate(c.include_if, env))) continue;
+      let text = c.text;
+      for (const v of c.variants || []) if (truthy(evaluate(v.when, env))) { text = v.text; break; }
+      clauses.push({ id: c.id, title: c.title, text: text.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, f) => show(env[f])) });
+    }
+    return { ok: true, version: t.version, clauses, visible };
+  }
+
+  const api = { evaluate, resolve, assemble, truthy };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.NDALogic = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+const T = {"id": "NDA", "name": "Non-Disclosure Agreement", "version": "1.3.0", "firm": "Harland & Reid LLP", "questions": [{"id": "client_name", "label": "Our client (legal name)", "type": "text", "required": true}, {"id": "party_name", "label": "Counterparty legal name", "type": "text", "required": true}, {"id": "party_type", "label": "Counterparty type", "type": "choice", "options": ["company", "individual"], "default": "company"}, {"id": "party_jurisdiction", "label": "Counterparty country of incorporation / residence", "type": "choice", "options": ["Ireland", "England and Wales", "Northern Ireland", "New York", "Other"], "default": "Ireland"}, {"id": "party_jurisdiction_other", "label": "Which country?", "type": "text", "show_if": "party_jurisdiction == 'Other'", "required": true}, {"id": "nda_type", "label": "Mutual or one-way?", "type": "choice", "options": ["mutual", "one-way"], "default": "mutual"}, {"id": "direction", "label": "Who discloses?", "type": "choice", "options": ["client discloses", "client receives"], "show_if": "nda_type == 'one-way'", "required": true}, {"id": "purpose", "label": "Purpose of disclosure", "type": "choice", "options": ["evaluating a potential business relationship", "evaluating a potential M&A transaction", "negotiating a technology licence", "Other"], "default": "evaluating a potential business relationship"}, {"id": "purpose_other", "label": "Describe the purpose", "type": "text", "show_if": "purpose == 'Other'", "required": true}, {"id": "term_years", "label": "Agreement term (years)", "type": "number", "min": 1, "max": 5, "default": 2}, {"id": "confidentiality_years", "label": "Confidentiality survives for (years after term)", "type": "number", "min": 1, "max": 10, "default": 3}, {"id": "governing_law", "label": "Governing law", "type": "choice", "options": ["Ireland", "England and Wales", "Northern Ireland", "New York"], "default_from": {"field": "party_jurisdiction", "map": {"Ireland": "Ireland", "England and Wales": "England and Wales", "Northern Ireland": "Northern Ireland", "New York": "New York", "Other": "Ireland"}}}, {"id": "personal_data", "label": "Will personal data be shared?", "type": "bool", "default": false}, {"id": "include_non_solicit", "label": "Include a non-solicitation of staff clause?", "type": "bool", "default": false, "show_if": "party_type == 'company'"}, {"id": "non_solicit_months", "label": "Non-solicit period (months)", "type": "number", "min": 6, "max": 24, "default": 12, "show_if": "include_non_solicit"}, {"id": "standstill", "label": "Include a standstill?", "type": "bool", "default": false, "show_if": "nda_type == 'one-way' and purpose == 'evaluating a potential M&A transaction'"}, {"id": "standstill_months", "label": "Standstill period (months)", "type": "number", "min": 6, "max": 18, "default": 12, "show_if": "standstill"}, {"id": "effective_date", "label": "Effective date", "type": "date", "required": true}, {"id": "signatory_name", "label": "Counterparty signatory", "type": "text", "required": true}, {"id": "signatory_title", "label": "Signatory title", "type": "text", "required": true, "show_if": "party_type == 'company'"}], "validations": [{"rule": "confidentiality_years >= term_years or nda_type == 'one-way'", "message": "For a mutual NDA, confidentiality should last at least as long as the term."}, {"rule": "not (governing_law == 'New York' and personal_data)", "message": "New York law with personal data needs the Data Protection team's review (EU transfer terms). Choose an EU/UK law or untick personal data and refer."}], "computed": {"courts": "{'Ireland': 'the courts of Ireland', 'England and Wales': 'the courts of England and Wales', 'Northern Ireland': 'the courts of Northern Ireland', 'New York': 'the state and federal courts located in New York County'}[governing_law]", "discloser": "client_name if direction == 'client discloses' else party_name", "recipient": "party_name if direction == 'client discloses' else client_name", "purpose_text": "purpose_other if purpose == 'Other' else purpose"}, "clauses": [{"id": "parties", "title": "Parties", "variants": [{"when": "nda_type == 'mutual'", "text": "This Agreement is made on {{effective_date}} between {{client_name}} and {{party_name}} (each a \"Party\"). Each Party may disclose and receive Confidential Information."}, {"when": "nda_type == 'one-way'", "text": "This Agreement is made on {{effective_date}} between {{discloser}} (the \"Discloser\") and {{recipient}} (the \"Recipient\")."}]}, {"id": "purpose", "title": "Purpose", "text": "Confidential Information is disclosed solely for the purpose of {{purpose_text}} (the \"Purpose\")."}, {"id": "definition", "title": "Confidential Information", "text": "\"Confidential Information\" means all information, in any form, disclosed in connection with the Purpose that is marked confidential or would reasonably be understood to be confidential. It does not include information that is or becomes public other than through breach, was already lawfully known to the recipient, or is independently developed."}, {"id": "obligations", "title": "Obligations", "variants": [{"when": "nda_type == 'mutual'", "text": "Each Party shall keep the other Party's Confidential Information confidential, use it only for the Purpose, and disclose it only to its employees and advisers who need to know it and are bound by equivalent duties."}, {"when": "nda_type == 'one-way'", "text": "The Recipient shall keep the Discloser's Confidential Information confidential, use it only for the Purpose, and disclose it only to its employees and advisers who need to know it and are bound by equivalent duties."}]}, {"id": "data_protection", "title": "Personal Data", "include_if": "personal_data", "text": "Where Confidential Information includes personal data, the parties shall comply with applicable data protection law, including the GDPR, and shall enter into any further data processing terms reasonably required before personal data is shared."}, {"id": "non_solicit", "title": "Non-Solicitation", "include_if": "include_non_solicit", "text": "During the term and for {{non_solicit_months}} months afterwards, neither Party shall directly solicit for employment any employee of the other Party with whom it had material contact in connection with the Purpose. General advertisements are not solicitation."}, {"id": "standstill", "title": "Standstill", "include_if": "standstill", "text": "For {{standstill_months}} months from the date of this Agreement, the Recipient shall not acquire, or offer to acquire, any securities of the Discloser without the Discloser's prior written consent."}, {"id": "term", "title": "Term", "text": "This Agreement lasts for {{term_years}} year(s) from its date. The confidentiality obligations continue for {{confidentiality_years}} year(s) after it ends."}, {"id": "return", "title": "Return or Destruction", "text": "On request, the recipient of Confidential Information shall return or destroy it, except copies kept to comply with law or automatic back-up systems, which remain subject to this Agreement."}, {"id": "governing_law", "title": "Governing Law and Jurisdiction", "text": "This Agreement is governed by the law of {{governing_law}}, and {{courts}} have exclusive jurisdiction over any dispute arising from it."}]};
+const answers = {};
+const form = document.getElementById("f");
+function field(q) {
+  const v = answers[q.id];
+  if (q.type === "bool") return `<label class="chk"><input type="checkbox" data-id="${q.id}" ${v ? "checked" : ""}>${q.label}</label>`;
+  let input;
+  if (q.type === "choice") input = `<select data-id="${q.id}"><option value="">(default)</option>${q.options.map(o => `<option ${v === o ? "selected" : ""}>${o}</option>`).join("")}</select>`;
+  else input = `<input data-id="${q.id}" placeholder="${q.default ?? ""}" type="${q.type === "number" ? "number" : q.type === "date" ? "date" : "text"}" value="${v ?? ""}" ${q.min !== undefined ? `min="${q.min}" max="${q.max}"` : ""}>`;
+  return `<label for="${q.id}">${q.label}${q.required ? " *" : ""}</label>${input}`;
+}
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c])); }
+function render() {
+  const r = NDALogic.assemble(T, answers);
+  const vis = new Set(r.visible);
+  form.innerHTML = T.questions.filter(q => vis.has(q.id)).map(field).join("");
+  document.getElementById("errs").innerHTML = (r.errors || []).map(e => `<li>${esc(e)}</li>`).join("");
+  const doc = document.getElementById("doc");
+  doc.innerHTML = r.ok ? `<h1>${esc(T.name)}</h1>` + r.clauses.map((c, i) => `<h2>${i + 1}. ${esc(c.title)}</h2><p>${esc(c.text)}</p>`).join("") + `<p class="meta">${T.id} v${T.version}</p>`
+    : `<p class="meta">The draft appears when the required answers are complete and valid.</p>`;
+}
+form.addEventListener("change", e => {
+  const el = e.target, id = el.dataset.id;
+  if (!id) return;
+  const q = T.questions.find(x => x.id === id);
+  if (q.type === "bool") answers[id] = el.checked;
+  else if (el.value === "") delete answers[id];
+  else answers[id] = q.type === "number" ? parseInt(el.value, 10) : el.value;
+  render();
+});
+document.getElementById("dl").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({template: T.id, version: T.version, answers}, null, 2)], {type: "application/json"}));
+  a.download = "nda_answers.json"; a.click();
+};
+const EXAMPLE = {client_name: "Corrib Foods Holdings Ltd", party_name: "Brightwater Capital LLC", party_jurisdiction: "New York", nda_type: "one-way",
+  direction: "client discloses", purpose: "evaluating a potential M&A transaction", standstill: true, effective_date: "2026-12-07",
+  signatory_name: "Dan Ruiz", signatory_title: "Partner"};
+document.getElementById("ex").onclick = () => { Object.keys(answers).forEach(k => delete answers[k]); Object.assign(answers, EXAMPLE); render(); };
+if (location.hash === "#example") Object.assign(answers, EXAMPLE);
+render();
+</script></body></html>

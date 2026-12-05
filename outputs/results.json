@@ -1,0 +1,49 @@
+{
+ "golden": [],
+ "flow": {
+  "Approved": 17,
+  "Awaiting approval": 18,
+  "Returned to requester": 5
+ },
+ "approvers": {
+  "Auto-approved": 17,
+  "Supervising partner": 10,
+  "null": 5,
+  "Risk & Conflicts team": 8
+ },
+ "extraction_accuracy": {
+  "governing_law": 1.0,
+  "term_years": 1.0,
+  "auto_renewal": 1.0,
+  "notice_days": 1.0,
+  "confidentiality_years": 1.0,
+  "payment_days": 1.0,
+  "liability_cap": 1.0
+ },
+ "rag": {
+  "Green": 99,
+  "Amber": 31,
+  "Red": 5
+ },
+ "agent_standard": {
+  "answerable_pass": 1.0,
+  "citation_accuracy": 1.0,
+  "correct_refusals": 1.0,
+  "false_refusals": 0.0,
+  "n": 59
+ },
+ "agent_paraphrased": {
+  "answerable_pass": 0.0,
+  "citation_accuracy": 0.0,
+  "correct_refusals": NaN,
+  "false_refusals": 1.0,
+  "n": 8
+ },
+ "usage": {
+  "uses": 4256,
+  "active_users": 120,
+  "hours_saved": 1978,
+  "tickets": 49
+ },
+ "triage_accuracy": 1.0
+}

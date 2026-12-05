@@ -1,0 +1,136 @@
+contract,rule,value,rag,note
+DPA-004,Governing law,Ireland,Green,
+DPA-004,Termination notice,14,Amber,Ask for at least 30 days' notice for convenience termination.
+DPA-008,Governing law,Ireland,Green,
+DPA-008,Termination notice,90,Green,
+DPA-012,Governing law,England and Wales,Green,
+DPA-012,Termination notice,30,Green,
+DPA-016,Governing law,New York,Amber,Accept New York only with partner approval; Delaware not accepted.
+DPA-016,Termination notice,90,Green,
+DPA-020,Governing law,Ireland,Green,
+DPA-020,Termination notice,30,Green,
+DPA-024,Governing law,England and Wales,Green,
+DPA-024,Termination notice,60,Green,
+DPA-028,Governing law,Northern Ireland,Green,
+DPA-028,Termination notice,90,Green,
+DPA-032,Governing law,New York,Amber,Accept New York only with partner approval; Delaware not accepted.
+DPA-032,Termination notice,14,Amber,Ask for at least 30 days' notice for convenience termination.
+DPA-036,Governing law,England and Wales,Green,
+DPA-036,Termination notice,60,Green,
+MSA-001,Governing law,Ireland,Green,
+MSA-001,Liability cap,200% of annual fees,Green,
+MSA-001,Payment terms,45,Green,
+MSA-001,Confidentiality survival,5,Green,
+MSA-001,Termination notice,30,Green,
+MSA-003,Governing law,Northern Ireland,Green,
+MSA-003,Liability cap,200% of annual fees,Green,
+MSA-003,Payment terms,60,Amber,Push back to 30 days; 45 acceptable.
+MSA-003,Confidentiality survival,3,Green,
+MSA-003,Termination notice,14,Amber,Ask for at least 30 days' notice for convenience termination.
+MSA-005,Governing law,Northern Ireland,Green,
+MSA-005,Liability cap,200% of annual fees,Green,
+MSA-005,Payment terms,60,Amber,Push back to 30 days; 45 acceptable.
+MSA-005,Confidentiality survival,5,Green,
+MSA-005,Termination notice,14,Amber,Ask for at least 30 days' notice for convenience termination.
+MSA-007,Governing law,New York,Amber,Accept New York only with partner approval; Delaware not accepted.
+MSA-007,Liability cap,200% of annual fees,Green,
+MSA-007,Payment terms,45,Green,
+MSA-007,Confidentiality survival,5,Green,
+MSA-007,Termination notice,90,Green,
+MSA-009,Governing law,Northern Ireland,Green,
+MSA-009,Liability cap,"EUR 1,000,000",Green,
+MSA-009,Payment terms,90,Amber,Push back to 30 days; 45 acceptable.
+MSA-009,Confidentiality survival,2,Green,
+MSA-009,Termination notice,14,Amber,Ask for at least 30 days' notice for convenience termination.
+MSA-011,Governing law,Delaware,Amber,Accept New York only with partner approval; Delaware not accepted.
+MSA-011,Liability cap,"EUR 1,000,000",Green,
+MSA-011,Payment terms,60,Amber,Push back to 30 days; 45 acceptable.
+MSA-011,Confidentiality survival,2,Green,
+MSA-011,Termination notice,14,Amber,Ask for at least 30 days' notice for convenience termination.
+MSA-013,Governing law,New York,Amber,Accept New York only with partner approval; Delaware not accepted.
+MSA-013,Liability cap,200% of annual fees,Green,
+MSA-013,Payment terms,30,Green,
+MSA-013,Confidentiality survival,3,Green,
+MSA-013,Termination notice,14,Amber,Ask for at least 30 days' notice for convenience termination.
+MSA-015,Governing law,England and Wales,Green,
+MSA-015,Liability cap,"EUR 250,000",Red,"Cap at 12 months' fees (minimum EUR 500,000); never unlimited except carve-outs."
+MSA-015,Payment terms,30,Green,
+MSA-015,Confidentiality survival,1,Amber,Minimum 2 years after termination; 5 for trade secrets.
+MSA-015,Termination notice,90,Green,
+MSA-017,Governing law,Ireland,Green,
+MSA-017,Liability cap,12 months' fees,Green,
+MSA-017,Payment terms,60,Amber,Push back to 30 days; 45 acceptable.
+MSA-017,Confidentiality survival,3,Green,
+MSA-017,Termination notice,14,Amber,Ask for at least 30 days' notice for convenience termination.
+MSA-019,Governing law,Ireland,Green,
+MSA-019,Liability cap,"EUR 1,000,000",Green,
+MSA-019,Payment terms,30,Green,
+MSA-019,Confidentiality survival,1,Amber,Minimum 2 years after termination; 5 for trade secrets.
+MSA-019,Termination notice,30,Green,
+MSA-021,Governing law,Northern Ireland,Green,
+MSA-021,Liability cap,unlimited,Red,"Cap at 12 months' fees (minimum EUR 500,000); never unlimited except carve-outs."
+MSA-021,Payment terms,30,Green,
+MSA-021,Confidentiality survival,1,Amber,Minimum 2 years after termination; 5 for trade secrets.
+MSA-021,Termination notice,14,Amber,Ask for at least 30 days' notice for convenience termination.
+MSA-023,Governing law,Northern Ireland,Green,
+MSA-023,Liability cap,"EUR 1,000,000",Green,
+MSA-023,Payment terms,60,Amber,Push back to 30 days; 45 acceptable.
+MSA-023,Confidentiality survival,5,Green,
+MSA-023,Termination notice,60,Green,
+MSA-025,Governing law,Ireland,Green,
+MSA-025,Liability cap,unlimited,Red,"Cap at 12 months' fees (minimum EUR 500,000); never unlimited except carve-outs."
+MSA-025,Payment terms,45,Green,
+MSA-025,Confidentiality survival,1,Amber,Minimum 2 years after termination; 5 for trade secrets.
+MSA-025,Termination notice,60,Green,
+MSA-027,Governing law,England and Wales,Green,
+MSA-027,Liability cap,unlimited,Red,"Cap at 12 months' fees (minimum EUR 500,000); never unlimited except carve-outs."
+MSA-027,Payment terms,90,Amber,Push back to 30 days; 45 acceptable.
+MSA-027,Confidentiality survival,1,Amber,Minimum 2 years after termination; 5 for trade secrets.
+MSA-027,Termination notice,90,Green,
+MSA-029,Governing law,Ireland,Green,
+MSA-029,Liability cap,"EUR 1,000,000",Green,
+MSA-029,Payment terms,30,Green,
+MSA-029,Confidentiality survival,5,Green,
+MSA-029,Termination notice,30,Green,
+MSA-031,Governing law,Ireland,Green,
+MSA-031,Liability cap,200% of annual fees,Green,
+MSA-031,Payment terms,90,Amber,Push back to 30 days; 45 acceptable.
+MSA-031,Confidentiality survival,2,Green,
+MSA-031,Termination notice,14,Amber,Ask for at least 30 days' notice for convenience termination.
+MSA-033,Governing law,England and Wales,Green,
+MSA-033,Liability cap,12 months' fees,Green,
+MSA-033,Payment terms,30,Green,
+MSA-033,Confidentiality survival,3,Green,
+MSA-033,Termination notice,30,Green,
+MSA-035,Governing law,Ireland,Green,
+MSA-035,Liability cap,unlimited,Red,"Cap at 12 months' fees (minimum EUR 500,000); never unlimited except carve-outs."
+MSA-035,Payment terms,45,Green,
+MSA-035,Confidentiality survival,5,Green,
+MSA-035,Termination notice,30,Green,
+NDA-002,Governing law,England and Wales,Green,
+NDA-002,Confidentiality survival,1,Amber,Minimum 2 years after termination; 5 for trade secrets.
+NDA-002,Termination notice,90,Green,
+NDA-006,Governing law,Ireland,Green,
+NDA-006,Confidentiality survival,5,Green,
+NDA-006,Termination notice,90,Green,
+NDA-010,Governing law,Ireland,Green,
+NDA-010,Confidentiality survival,2,Green,
+NDA-010,Termination notice,60,Green,
+NDA-014,Governing law,England and Wales,Green,
+NDA-014,Confidentiality survival,2,Green,
+NDA-014,Termination notice,60,Green,
+NDA-018,Governing law,Ireland,Green,
+NDA-018,Confidentiality survival,2,Green,
+NDA-018,Termination notice,90,Green,
+NDA-022,Governing law,Ireland,Green,
+NDA-022,Confidentiality survival,3,Green,
+NDA-022,Termination notice,30,Green,
+NDA-026,Governing law,Ireland,Green,
+NDA-026,Confidentiality survival,1,Amber,Minimum 2 years after termination; 5 for trade secrets.
+NDA-026,Termination notice,90,Green,
+NDA-030,Governing law,New York,Amber,Accept New York only with partner approval; Delaware not accepted.
+NDA-030,Confidentiality survival,2,Green,
+NDA-030,Termination notice,60,Green,
+NDA-034,Governing law,Northern Ireland,Green,
+NDA-034,Confidentiality survival,3,Green,
+NDA-034,Termination notice,60,Green,

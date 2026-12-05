@@ -1,0 +1,16 @@
+// Measures for the MIG Solutions Usage & Value report. Model: fact_usage, fact_ticket -> dim_date, dim_solution, dim_user.
+Uses := COUNTROWS ( fact_usage )
+Successful Uses := CALCULATE ( [Uses], fact_usage[succeeded] = TRUE () )
+Success Rate := DIVIDE ( [Successful Uses], [Uses] )
+Active Users := DISTINCTCOUNT ( fact_usage[user_key] )
+Hours Saved := DIVIDE ( SUM ( fact_usage[minutes_saved] ), 60 )
+Value Saved (EUR) := [Hours Saved] * 180        // blended internal rate; agree the figure with Finance before showing clients
+Uses per Active User := DIVIDE ( [Uses], [Active Users] )
+Tickets := COUNTROWS ( fact_ticket )
+Tickets per 100 Uses := DIVIDE ( [Tickets], [Uses] ) * 100
+Median Hours to Resolve := MEDIAN ( fact_ticket[hours_to_resolve] )
+Uses MoM % :=
+VAR cur = [Uses]
+VAR prev = CALCULATE ( [Uses], DATEADD ( dim_date[date], -1, MONTH ) )
+RETURN DIVIDE ( cur - prev, prev )
+Practice Groups Using := DISTINCTCOUNT ( dim_user[practice_group] )

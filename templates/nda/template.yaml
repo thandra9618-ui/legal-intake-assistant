@@ -1,0 +1,83 @@
+# NDA template: question set + clause library. Fictional firm, sample wording for demonstration only - not legal advice.
+id: NDA
+name: Non-Disclosure Agreement
+version: 1.3.0
+firm: Harland & Reid LLP
+
+questions:
+  - {id: client_name, label: "Our client (legal name)", type: text, required: true}
+  - {id: party_name, label: "Counterparty legal name", type: text, required: true}
+  - {id: party_type, label: "Counterparty type", type: choice, options: [company, individual], default: company}
+  - {id: party_jurisdiction, label: "Counterparty country of incorporation / residence", type: choice,
+     options: [Ireland, England and Wales, Northern Ireland, New York, Other], default: Ireland}
+  - {id: party_jurisdiction_other, label: "Which country?", type: text, show_if: "party_jurisdiction == 'Other'", required: true}
+  - {id: nda_type, label: "Mutual or one-way?", type: choice, options: [mutual, one-way], default: mutual}
+  - {id: direction, label: "Who discloses?", type: choice, options: [client discloses, client receives], show_if: "nda_type == 'one-way'", required: true}
+  - {id: purpose, label: "Purpose of disclosure", type: choice,
+     options: [evaluating a potential business relationship, evaluating a potential M&A transaction, negotiating a technology licence, Other], default: evaluating a potential business relationship}
+  - {id: purpose_other, label: "Describe the purpose", type: text, show_if: "purpose == 'Other'", required: true}
+  - {id: term_years, label: "Agreement term (years)", type: number, min: 1, max: 5, default: 2}
+  - {id: confidentiality_years, label: "Confidentiality survives for (years after term)", type: number, min: 1, max: 10, default: 3}
+  - {id: governing_law, label: "Governing law", type: choice, options: [Ireland, England and Wales, Northern Ireland, New York],
+     default_from: {field: party_jurisdiction, map: {Ireland: Ireland, England and Wales: England and Wales, Northern Ireland: Northern Ireland, New York: New York, Other: Ireland}}}
+  - {id: personal_data, label: "Will personal data be shared?", type: bool, default: false}
+  - {id: include_non_solicit, label: "Include a non-solicitation of staff clause?", type: bool, default: false, show_if: "party_type == 'company'"}
+  - {id: non_solicit_months, label: "Non-solicit period (months)", type: number, min: 6, max: 24, default: 12, show_if: "include_non_solicit"}
+  - {id: standstill, label: "Include a standstill?", type: bool, default: false, show_if: "nda_type == 'one-way' and purpose == 'evaluating a potential M&A transaction'"}
+  - {id: standstill_months, label: "Standstill period (months)", type: number, min: 6, max: 18, default: 12, show_if: "standstill"}
+  - {id: effective_date, label: "Effective date", type: date, required: true}
+  - {id: signatory_name, label: "Counterparty signatory", type: text, required: true}
+  - {id: signatory_title, label: "Signatory title", type: text, required: true, show_if: "party_type == 'company'"}
+
+validations:
+  - {rule: "confidentiality_years >= term_years or nda_type == 'one-way'", message: "For a mutual NDA, confidentiality should last at least as long as the term."}
+  - {rule: "not (governing_law == 'New York' and personal_data)", message: "New York law with personal data needs the Data Protection team's review (EU transfer terms). Choose an EU/UK law or untick personal data and refer."}
+
+computed:
+  courts: "{'Ireland': 'the courts of Ireland', 'England and Wales': 'the courts of England and Wales', 'Northern Ireland': 'the courts of Northern Ireland', 'New York': 'the state and federal courts located in New York County'}[governing_law]"
+  discloser: "client_name if direction == 'client discloses' else party_name"
+  recipient: "party_name if direction == 'client discloses' else client_name"
+  purpose_text: "purpose_other if purpose == 'Other' else purpose"
+
+clauses:
+  - id: parties
+    title: Parties
+    variants:
+      - when: "nda_type == 'mutual'"
+        text: "This Agreement is made on {{effective_date}} between {{client_name}} and {{party_name}} (each a \"Party\"). Each Party may disclose and receive Confidential Information."
+      - when: "nda_type == 'one-way'"
+        text: "This Agreement is made on {{effective_date}} between {{discloser}} (the \"Discloser\") and {{recipient}} (the \"Recipient\")."
+  - id: purpose
+    title: Purpose
+    text: "Confidential Information is disclosed solely for the purpose of {{purpose_text}} (the \"Purpose\")."
+  - id: definition
+    title: Confidential Information
+    text: "\"Confidential Information\" means all information, in any form, disclosed in connection with the Purpose that is marked confidential or would reasonably be understood to be confidential. It does not include information that is or becomes public other than through breach, was already lawfully known to the recipient, or is independently developed."
+  - id: obligations
+    title: Obligations
+    variants:
+      - when: "nda_type == 'mutual'"
+        text: "Each Party shall keep the other Party's Confidential Information confidential, use it only for the Purpose, and disclose it only to its employees and advisers who need to know it and are bound by equivalent duties."
+      - when: "nda_type == 'one-way'"
+        text: "The Recipient shall keep the Discloser's Confidential Information confidential, use it only for the Purpose, and disclose it only to its employees and advisers who need to know it and are bound by equivalent duties."
+  - id: data_protection
+    title: Personal Data
+    include_if: "personal_data"
+    text: "Where Confidential Information includes personal data, the parties shall comply with applicable data protection law, including the GDPR, and shall enter into any further data processing terms reasonably required before personal data is shared."
+  - id: non_solicit
+    title: Non-Solicitation
+    include_if: "include_non_solicit"
+    text: "During the term and for {{non_solicit_months}} months afterwards, neither Party shall directly solicit for employment any employee of the other Party with whom it had material contact in connection with the Purpose. General advertisements are not solicitation."
+  - id: standstill
+    title: Standstill
+    include_if: "standstill"
+    text: "For {{standstill_months}} months from the date of this Agreement, the Recipient shall not acquire, or offer to acquire, any securities of the Discloser without the Discloser's prior written consent."
+  - id: term
+    title: Term
+    text: "This Agreement lasts for {{term_years}} year(s) from its date. The confidentiality obligations continue for {{confidentiality_years}} year(s) after it ends."
+  - id: return
+    title: Return or Destruction
+    text: "On request, the recipient of Confidential Information shall return or destroy it, except copies kept to comply with law or automatic back-up systems, which remain subject to this Agreement."
+  - id: governing_law
+    title: Governing Law and Jurisdiction
+    text: "This Agreement is governed by the law of {{governing_law}}, and {{courts}} have exclusive jurisdiction over any dispute arising from it."

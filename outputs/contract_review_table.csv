@@ -1,0 +1,37 @@
+id,type,governing_law,term_years,auto_renewal,notice_days,confidentiality_years,payment_days,liability_cap
+DPA-004,DPA,Ireland,1,True,14,,,
+DPA-008,DPA,Ireland,2,False,90,,,
+DPA-012,DPA,England and Wales,1,False,30,,,
+DPA-016,DPA,New York,1,True,90,,,
+DPA-020,DPA,Ireland,1,True,30,,,
+DPA-024,DPA,England and Wales,3,False,60,,,
+DPA-028,DPA,Northern Ireland,2,True,90,,,
+DPA-032,DPA,New York,3,False,14,,,
+DPA-036,DPA,England and Wales,1,False,60,,,
+MSA-001,MSA,Ireland,3,True,30,5.0,45.0,200% of annual fees
+MSA-003,MSA,Northern Ireland,3,False,14,3.0,60.0,200% of annual fees
+MSA-005,MSA,Northern Ireland,1,True,14,5.0,60.0,200% of annual fees
+MSA-007,MSA,New York,2,True,90,5.0,45.0,200% of annual fees
+MSA-009,MSA,Northern Ireland,3,False,14,2.0,90.0,"EUR 1,000,000"
+MSA-011,MSA,Delaware,2,True,14,2.0,60.0,"EUR 1,000,000"
+MSA-013,MSA,New York,3,False,14,3.0,30.0,200% of annual fees
+MSA-015,MSA,England and Wales,1,False,90,1.0,30.0,"EUR 250,000"
+MSA-017,MSA,Ireland,3,False,14,3.0,60.0,12 months' fees
+MSA-019,MSA,Ireland,1,False,30,1.0,30.0,"EUR 1,000,000"
+MSA-021,MSA,Northern Ireland,2,False,14,1.0,30.0,unlimited
+MSA-023,MSA,Northern Ireland,3,True,60,5.0,60.0,"EUR 1,000,000"
+MSA-025,MSA,Ireland,2,False,60,1.0,45.0,unlimited
+MSA-027,MSA,England and Wales,1,True,90,1.0,90.0,unlimited
+MSA-029,MSA,Ireland,2,True,30,5.0,30.0,"EUR 1,000,000"
+MSA-031,MSA,Ireland,2,False,14,2.0,90.0,200% of annual fees
+MSA-033,MSA,England and Wales,2,False,30,3.0,30.0,12 months' fees
+MSA-035,MSA,Ireland,2,False,30,5.0,45.0,unlimited
+NDA-002,NDA,England and Wales,1,True,90,1.0,,
+NDA-006,NDA,Ireland,1,True,90,5.0,,
+NDA-010,NDA,Ireland,1,False,60,2.0,,
+NDA-014,NDA,England and Wales,1,True,60,2.0,,
+NDA-018,NDA,Ireland,1,True,90,2.0,,
+NDA-022,NDA,Ireland,3,False,30,3.0,,
+NDA-026,NDA,Ireland,3,False,90,1.0,,
+NDA-030,NDA,New York,2,False,60,2.0,,
+NDA-034,NDA,Northern Ireland,1,False,60,3.0,,

@@ -1,0 +1,68 @@
+q,doc,section,field,value,answerable,declined,citation_ok,answer_ok,pass,got,set
+What are the payment terms in MSA-001?,MSA-001,3. Fees and Payment,payment_days,45,True,False,True,True,True,MSA-001 - 3. Fees and Payment,standard
+How long do confidentiality obligations last under MSA-001?,MSA-001,5. Confidentiality,confidentiality_years,5,True,False,True,True,True,MSA-001 - 5. Confidentiality,standard
+Does MSA-001 renew automatically?,MSA-001,2. Term,auto_renewal,True,True,False,True,True,True,MSA-001 - 2. Term,standard
+How long do confidentiality obligations last under NDA-002?,NDA-002,5. Confidentiality,confidentiality_years,1,True,False,True,True,True,NDA-002 - 5. Confidentiality,standard
+How long do confidentiality obligations last under MSA-005?,MSA-005,5. Confidentiality,confidentiality_years,5,True,False,True,True,True,MSA-005 - 5. Confidentiality,standard
+Does MSA-005 renew automatically?,MSA-005,2. Term,auto_renewal,True,True,False,True,True,True,MSA-005 - 2. Term,standard
+What law governs NDA-006?,NDA-006,7. Governing Law,governing_law,Ireland,True,False,True,True,True,NDA-006 - 7. Governing Law,standard
+What is the termination notice period in NDA-006?,NDA-006,6. Termination,notice_days,90,True,False,True,True,True,NDA-006 - 6. Termination,standard
+Which jurisdiction applies to MSA-007?,MSA-007,7. Governing Law,governing_law,New York,True,False,True,True,True,MSA-007 - 7. Governing Law,standard
+Which jurisdiction applies to MSA-009?,MSA-009,7. Governing Law,governing_law,Northern Ireland,True,False,True,True,True,MSA-009 - 7. Governing Law,standard
+Which jurisdiction applies to DPA-012?,DPA-012,7. Governing Law,governing_law,England and Wales,True,False,True,True,True,DPA-012 - 7. Governing Law,standard
+Does DPA-016 renew automatically?,DPA-016,2. Term,auto_renewal,True,True,False,True,True,True,DPA-016 - 2. Term,standard
+How much notice do we need to terminate MSA-017?,MSA-017,6. Termination,notice_days,14,True,False,True,True,True,MSA-017 - 6. Termination,standard
+What are the payment terms in MSA-017?,MSA-017,3. Fees and Payment,payment_days,60,True,False,True,True,True,MSA-017 - 3. Fees and Payment,standard
+Which jurisdiction applies to NDA-018?,NDA-018,7. Governing Law,governing_law,Ireland,True,False,True,True,True,NDA-018 - 7. Governing Law,standard
+How much notice do we need to terminate NDA-018?,NDA-018,6. Termination,notice_days,90,True,False,True,True,True,NDA-018 - 6. Termination,standard
+Does NDA-018 renew automatically?,NDA-018,2. Term,auto_renewal,True,True,False,True,True,True,NDA-018 - 2. Term,standard
+Which jurisdiction applies to MSA-019?,MSA-019,7. Governing Law,governing_law,Ireland,True,False,True,True,True,MSA-019 - 7. Governing Law,standard
+How much notice do we need to terminate MSA-019?,MSA-019,6. Termination,notice_days,30,True,False,True,True,True,MSA-019 - 6. Termination,standard
+What are the payment terms in MSA-019?,MSA-019,3. Fees and Payment,payment_days,30,True,False,True,True,True,MSA-019 - 3. Fees and Payment,standard
+What is the liability cap in MSA-019?,MSA-019,4. Limitation of Liability,liability_cap,"EUR 1,000,000",True,False,True,True,True,MSA-019 - 4. Limitation of Liability,standard
+Does MSA-019 renew automatically?,MSA-019,2. Term,auto_renewal,False,True,False,True,True,True,MSA-019 - 2. Term,standard
+Does DPA-020 renew automatically?,DPA-020,2. Term,auto_renewal,True,True,False,True,True,True,DPA-020 - 2. Term,standard
+How much notice do we need to terminate MSA-021?,MSA-021,6. Termination,notice_days,14,True,False,True,True,True,MSA-021 - 6. Termination,standard
+What are the payment terms in MSA-021?,MSA-021,3. Fees and Payment,payment_days,30,True,False,True,True,True,MSA-021 - 3. Fees and Payment,standard
+What is the liability cap in MSA-021?,MSA-021,4. Limitation of Liability,liability_cap,unlimited,True,False,True,True,True,MSA-021 - 4. Limitation of Liability,standard
+How long do confidentiality obligations last under MSA-021?,MSA-021,5. Confidentiality,confidentiality_years,1,True,False,True,True,True,MSA-021 - 5. Confidentiality,standard
+What is the termination notice period in NDA-022?,NDA-022,6. Termination,notice_days,30,True,False,True,True,True,NDA-022 - 6. Termination,standard
+What are the payment terms in MSA-023?,MSA-023,3. Fees and Payment,payment_days,60,True,False,True,True,True,MSA-023 - 3. Fees and Payment,standard
+How long do confidentiality obligations last under MSA-023?,MSA-023,5. Confidentiality,confidentiality_years,5,True,False,True,True,True,MSA-023 - 5. Confidentiality,standard
+What are the payment terms in MSA-025?,MSA-025,3. Fees and Payment,payment_days,45,True,False,True,True,True,MSA-025 - 3. Fees and Payment,standard
+How much notice do we need to terminate NDA-026?,NDA-026,6. Termination,notice_days,90,True,False,True,True,True,NDA-026 - 6. Termination,standard
+How long do confidentiality obligations last under NDA-026?,NDA-026,5. Confidentiality,confidentiality_years,1,True,False,True,True,True,NDA-026 - 5. Confidentiality,standard
+What law governs MSA-027?,MSA-027,7. Governing Law,governing_law,England and Wales,True,False,True,True,True,MSA-027 - 7. Governing Law,standard
+What are the payment terms in MSA-027?,MSA-027,3. Fees and Payment,payment_days,90,True,False,True,True,True,MSA-027 - 3. Fees and Payment,standard
+What is the liability cap in MSA-027?,MSA-027,4. Limitation of Liability,liability_cap,unlimited,True,False,True,True,True,MSA-027 - 4. Limitation of Liability,standard
+Does DPA-028 renew automatically?,DPA-028,2. Term,auto_renewal,True,True,False,True,True,True,DPA-028 - 2. Term,standard
+What law governs MSA-029?,MSA-029,7. Governing Law,governing_law,Ireland,True,False,True,True,True,MSA-029 - 7. Governing Law,standard
+What is the termination notice period in MSA-029?,MSA-029,6. Termination,notice_days,30,True,False,True,True,True,MSA-029 - 6. Termination,standard
+What is the liability cap in MSA-029?,MSA-029,4. Limitation of Liability,liability_cap,"EUR 1,000,000",True,False,True,True,True,MSA-029 - 4. Limitation of Liability,standard
+How long do confidentiality obligations last under MSA-029?,MSA-029,5. Confidentiality,confidentiality_years,5,True,False,True,True,True,MSA-029 - 5. Confidentiality,standard
+Does MSA-029 renew automatically?,MSA-029,2. Term,auto_renewal,True,True,False,True,True,True,MSA-029 - 2. Term,standard
+What law governs NDA-030?,NDA-030,7. Governing Law,governing_law,New York,True,False,True,True,True,NDA-030 - 7. Governing Law,standard
+How much notice do we need to terminate MSA-031?,MSA-031,6. Termination,notice_days,14,True,False,True,True,True,MSA-031 - 6. Termination,standard
+Which jurisdiction applies to DPA-032?,DPA-032,7. Governing Law,governing_law,New York,True,False,True,True,True,DPA-032 - 7. Governing Law,standard
+What is the liability cap in MSA-033?,MSA-033,4. Limitation of Liability,liability_cap,12 months' fees,True,False,True,True,True,MSA-033 - 4. Limitation of Liability,standard
+Does MSA-033 renew automatically?,MSA-033,2. Term,auto_renewal,False,True,False,True,True,True,MSA-033 - 2. Term,standard
+Does NDA-034 renew automatically?,NDA-034,2. Term,auto_renewal,False,True,False,True,True,True,NDA-034 - 2. Term,standard
+What are the payment terms in MSA-035?,MSA-035,3. Fees and Payment,payment_days,45,True,False,True,True,True,MSA-035 - 3. Fees and Payment,standard
+What is the liability cap in MSA-035?,MSA-035,4. Limitation of Liability,liability_cap,unlimited,True,False,True,True,True,MSA-035 - 4. Limitation of Liability,standard
+How much notice do we need to terminate DPA-036?,DPA-036,6. Termination,notice_days,60,True,False,True,True,True,DPA-036 - 6. Termination,standard
+What is the insurance requirement in MSA-001?,,,,,False,True,,,True,,standard
+Who is the relationship partner for Foyle Data?,,,,,False,True,,,True,,standard
+What is the VAT rate on our invoices?,,,,,False,True,,,True,,standard
+Summarise the indemnity in NDA-002,,,,,False,True,,,True,,standard
+What is the governing law of MSA-099?,,,,,False,True,,,True,,standard
+What did the client say on yesterday's call?,,,,,False,True,,,True,,standard
+What are the service levels in MSA-005?,,,,,False,True,,,True,,standard
+How many staff does the Supplier have?,,,,,False,True,,,True,,standard
+"If we want out of MSA-001 early, how quickly can we get out?",MSA-001,6. Termination,notice_days,30,True,True,False,False,False,,paraphrased
+When do we have to tell the supplier we don't want MSA-003 to roll over?,MSA-003,2. Term,auto_renewal,False,True,True,False,False,False,,paraphrased
+How exposed are we financially if things go wrong under MSA-005?,MSA-005,4. Limitation of Liability,liability_cap,200% of annual fees,True,True,False,False,False,,paraphrased
+Whose courts would hear a dispute on MSA-007?,MSA-007,7. Governing Law,governing_law,New York,True,True,False,False,False,,paraphrased
+How long until we must settle bills under MSA-001?,MSA-001,3. Fees and Payment,payment_days,45,True,True,False,False,False,,paraphrased
+What happens if MSA-003 isn't renewed - does it just end?,MSA-003,2. Term,auto_renewal,False,True,True,False,False,False,,paraphrased
+Is there a ceiling on damages in MSA-007?,MSA-007,4. Limitation of Liability,liability_cap,200% of annual fees,True,True,False,False,False,,paraphrased
+How long must we keep MSA-005's secrets after it ends?,MSA-005,5. Confidentiality,confidentiality_years,5,True,True,False,False,False,,paraphrased

@@ -1,0 +1,11 @@
+# Firm negotiation playbook (fictional). Used to RAG-rate extracted terms.
+rules:
+  - {name: Governing law, field: governing_law, applies_to: [MSA, NDA, DPA, SOW], test: in,
+     allowed: [Ireland, England and Wales, Northern Ireland], severity: Amber, fallback: "Accept New York only with partner approval; Delaware not accepted."}
+  - {name: Liability cap, field: liability_cap, applies_to: [MSA], test: not_in, blocked: [unlimited, "EUR 250,000"],
+     severity: Red, fallback: "Cap at 12 months' fees (minimum EUR 500,000); never unlimited except carve-outs."}
+  - {name: Payment terms, field: payment_days, applies_to: [MSA], test: max, max: 45, severity: Amber, fallback: "Push back to 30 days; 45 acceptable."}
+  - {name: Confidentiality survival, field: confidentiality_years, applies_to: [MSA, NDA], test: min, min: 2, severity: Amber,
+     fallback: "Minimum 2 years after termination; 5 for trade secrets."}
+  - {name: Termination notice, field: notice_days, applies_to: [MSA, NDA, DPA, SOW], test: min, min: 30, severity: Amber,
+     fallback: "Ask for at least 30 days' notice for convenience termination."}

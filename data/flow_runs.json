@@ -1,0 +1,2239 @@
+[
+ {
+  "request_id": "REQ-2600",
+  "outcome": "Approved",
+  "matter_number": "HR-26-1180",
+  "approver": "Auto-approved",
+  "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)",
+  "conflict_hits": 0,
+  "document": {
+   "template_version": "1.3.0",
+   "clauses": 7
+  },
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2600"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.04
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.47,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.62,
+    "matter_number": "HR-26-1180"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.62,
+    "approver": "Auto-approved",
+    "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Succeeded",
+    "ms": 8.46,
+    "template_version": "1.3.0",
+    "clauses": 7
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 8.46
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2601",
+  "outcome": "Awaiting approval",
+  "matter_number": "HR-26-1181",
+  "approver": "Supervising partner",
+  "reason": "matter type needs partner sign-off",
+  "conflict_hits": 0,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2601"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.03
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.37,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.46,
+    "matter_number": "HR-26-1181"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.46,
+    "approver": "Supervising partner",
+    "reason": "matter type needs partner sign-off"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Skipped",
+    "ms": 0.46
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 0.46
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2602",
+  "outcome": "Returned to requester",
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2602"
+   },
+   {
+    "step": "Validate request",
+    "status": "Failed",
+    "ms": 0.02,
+    "error": "unknown client 'Unknown Client Ltd'"
+   },
+   {
+    "step": "Send rejection email to requester",
+    "status": "Succeeded",
+    "ms": 0.02
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2603",
+  "outcome": "Awaiting approval",
+  "matter_number": "HR-26-1182",
+  "approver": "Supervising partner",
+  "reason": "estimated value over EUR 250,000",
+  "conflict_hits": 0,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2603"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.01
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.33,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.4,
+    "matter_number": "HR-26-1182"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.41,
+    "approver": "Supervising partner",
+    "reason": "estimated value over EUR 250,000"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Skipped",
+    "ms": 0.41
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 0.41
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2604",
+  "outcome": "Awaiting approval",
+  "matter_number": "HR-26-1183",
+  "approver": "Risk & Conflicts team",
+  "reason": "possible conflict with an existing adverse or related party",
+  "conflict_hits": 2,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2604"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.33,
+    "hits": [
+     {
+      "searched": "Harbourview Properties Ltd",
+      "matched": "Harbourview Properties Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1070",
+      "for_client": "Mourne Health Ltd"
+     },
+     {
+      "searched": "Harbourview Properties Ltd",
+      "matched": "Harbourview Properties Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1121",
+      "for_client": "Barrow Energy plc"
+     }
+    ]
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.4,
+    "matter_number": "HR-26-1183"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.4,
+    "approver": "Risk & Conflicts team",
+    "reason": "possible conflict with an existing adverse or related party"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Skipped",
+    "ms": 0.4
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 0.4
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2605",
+  "outcome": "Awaiting approval",
+  "matter_number": "HR-26-1184",
+  "approver": "Risk & Conflicts team",
+  "reason": "possible conflict with an existing adverse or related party",
+  "conflict_hits": 2,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2605"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.27,
+    "hits": [
+     {
+      "searched": "Volga Trading LLC",
+      "matched": "Volga Trading LLC",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1087",
+      "for_client": "Mourne Health Ltd"
+     },
+     {
+      "searched": "Volga Trading LLC",
+      "matched": "Volga Trading LLC",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1167",
+      "for_client": "Mourne Health Ltd"
+     }
+    ]
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.34,
+    "matter_number": "HR-26-1184"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.34,
+    "approver": "Risk & Conflicts team",
+    "reason": "possible conflict with an existing adverse or related party"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Skipped",
+    "ms": 0.34
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 0.34
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2606",
+  "outcome": "Awaiting approval",
+  "matter_number": "HR-26-1185",
+  "approver": "Risk & Conflicts team",
+  "reason": "possible conflict with an existing adverse or related party",
+  "conflict_hits": 6,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2606"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.01
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.26,
+    "hits": [
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1000",
+      "for_client": "Boyne Logistics Ltd"
+     },
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1020",
+      "for_client": "Liffey Retail Group"
+     },
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1037",
+      "for_client": "Boyne Logistics Ltd"
+     },
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1044",
+      "for_client": "Mourne Health Ltd"
+     },
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1056",
+      "for_client": "Boyne Logistics Ltd"
+     },
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1075",
+      "for_client": "Slaney Pharma Ltd"
+     }
+    ]
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.32,
+    "matter_number": "HR-26-1185"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.33,
+    "approver": "Risk & Conflicts team",
+    "reason": "possible conflict with an existing adverse or related party"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Skipped",
+    "ms": 0.33
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 0.33
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2607",
+  "outcome": "Approved",
+  "matter_number": "HR-26-1186",
+  "approver": "Auto-approved",
+  "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)",
+  "conflict_hits": 0,
+  "document": {
+   "template_version": "1.3.0",
+   "clauses": 8
+  },
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2607"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.27,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.34,
+    "matter_number": "HR-26-1186"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.34,
+    "approver": "Auto-approved",
+    "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Succeeded",
+    "ms": 8.18,
+    "template_version": "1.3.0",
+    "clauses": 8
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 8.19
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2608",
+  "outcome": "Approved",
+  "matter_number": "HR-26-1187",
+  "approver": "Auto-approved",
+  "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)",
+  "conflict_hits": 0,
+  "document": {
+   "template_version": "1.3.0",
+   "clauses": 8
+  },
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2608"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.04
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.34,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.42,
+    "matter_number": "HR-26-1187"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.42,
+    "approver": "Auto-approved",
+    "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Succeeded",
+    "ms": 8.15,
+    "template_version": "1.3.0",
+    "clauses": 8
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 8.15
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2609",
+  "outcome": "Approved",
+  "matter_number": "HR-26-1188",
+  "approver": "Auto-approved",
+  "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)",
+  "conflict_hits": 0,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2609"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.03
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.41,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.5,
+    "matter_number": "HR-26-1188"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.5,
+    "approver": "Auto-approved",
+    "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Failed",
+    "ms": 8.05,
+    "error": "New York law with personal data needs the Data Protection team's review (EU transfer terms). Choose an EU/UK law or untick personal data and refer."
+   },
+   {
+    "step": "Post to MIG support channel",
+    "status": "Succeeded",
+    "ms": 8.05
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 8.05
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2610",
+  "outcome": "Returned to requester",
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2610"
+   },
+   {
+    "step": "Validate request",
+    "status": "Failed",
+    "ms": 0.02,
+    "error": "missing ['client_name']"
+   },
+   {
+    "step": "Send rejection email to requester",
+    "status": "Succeeded",
+    "ms": 0.03
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2611",
+  "outcome": "Approved",
+  "matter_number": "HR-26-1189",
+  "approver": "Auto-approved",
+  "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)",
+  "conflict_hits": 0,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2611"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.01
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.4,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.48,
+    "matter_number": "HR-26-1189"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.48,
+    "approver": "Auto-approved",
+    "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Failed",
+    "ms": 8.02,
+    "error": "New York law with personal data needs the Data Protection team's review (EU transfer terms). Choose an EU/UK law or untick personal data and refer."
+   },
+   {
+    "step": "Post to MIG support channel",
+    "status": "Succeeded",
+    "ms": 8.03
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 8.03
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2612",
+  "outcome": "Awaiting approval",
+  "matter_number": "HR-26-1190",
+  "approver": "Supervising partner",
+  "reason": "matter type needs partner sign-off",
+  "conflict_hits": 0,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2612"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.33,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.41,
+    "matter_number": "HR-26-1190"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.41,
+    "approver": "Supervising partner",
+    "reason": "matter type needs partner sign-off"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Skipped",
+    "ms": 0.41
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 0.41
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2613",
+  "outcome": "Approved",
+  "matter_number": "HR-26-1191",
+  "approver": "Auto-approved",
+  "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)",
+  "conflict_hits": 0,
+  "document": {
+   "template_version": "1.3.0",
+   "clauses": 7
+  },
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2613"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.3,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.38,
+    "matter_number": "HR-26-1191"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.38,
+    "approver": "Auto-approved",
+    "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Succeeded",
+    "ms": 8.31,
+    "template_version": "1.3.0",
+    "clauses": 7
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 8.31
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2614",
+  "outcome": "Approved",
+  "matter_number": "HR-26-1192",
+  "approver": "Auto-approved",
+  "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)",
+  "conflict_hits": 0,
+  "document": {
+   "template_version": "1.3.0",
+   "clauses": 7
+  },
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2614"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.34,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.42,
+    "matter_number": "HR-26-1192"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.43,
+    "approver": "Auto-approved",
+    "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Succeeded",
+    "ms": 8.08,
+    "template_version": "1.3.0",
+    "clauses": 7
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 8.08
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2615",
+  "outcome": "Awaiting approval",
+  "matter_number": "HR-26-1193",
+  "approver": "Supervising partner",
+  "reason": "matter type needs partner sign-off",
+  "conflict_hits": 0,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2615"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.29,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.37,
+    "matter_number": "HR-26-1193"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.37,
+    "approver": "Supervising partner",
+    "reason": "matter type needs partner sign-off"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Skipped",
+    "ms": 0.37
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 0.38
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2616",
+  "outcome": "Returned to requester",
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2616"
+   },
+   {
+    "step": "Validate request",
+    "status": "Failed",
+    "ms": 0.02,
+    "error": "missing ['client_name']"
+   },
+   {
+    "step": "Send rejection email to requester",
+    "status": "Succeeded",
+    "ms": 0.02
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2617",
+  "outcome": "Awaiting approval",
+  "matter_number": "HR-26-1194",
+  "approver": "Supervising partner",
+  "reason": "estimated value over EUR 250,000",
+  "conflict_hits": 0,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2617"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.01
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.32,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.38,
+    "matter_number": "HR-26-1194"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.38,
+    "approver": "Supervising partner",
+    "reason": "estimated value over EUR 250,000"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Skipped",
+    "ms": 0.39
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 0.39
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2618",
+  "outcome": "Returned to requester",
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2618"
+   },
+   {
+    "step": "Validate request",
+    "status": "Failed",
+    "ms": 0.01,
+    "error": "unknown client 'Unknown Client Ltd'"
+   },
+   {
+    "step": "Send rejection email to requester",
+    "status": "Succeeded",
+    "ms": 0.02
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2619",
+  "outcome": "Approved",
+  "matter_number": "HR-26-1195",
+  "approver": "Auto-approved",
+  "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)",
+  "conflict_hits": 0,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2619"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.01
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.44,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.51,
+    "matter_number": "HR-26-1195"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.51,
+    "approver": "Auto-approved",
+    "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Failed",
+    "ms": 7.99,
+    "error": "New York law with personal data needs the Data Protection team's review (EU transfer terms). Choose an EU/UK law or untick personal data and refer."
+   },
+   {
+    "step": "Post to MIG support channel",
+    "status": "Succeeded",
+    "ms": 7.99
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 8.0
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2620",
+  "outcome": "Awaiting approval",
+  "matter_number": "HR-26-1196",
+  "approver": "Risk & Conflicts team",
+  "reason": "possible conflict with an existing adverse or related party",
+  "conflict_hits": 2,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2620"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.03
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.34,
+    "hits": [
+     {
+      "searched": "Volga Trading",
+      "matched": "Volga Trading LLC",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1087",
+      "for_client": "Mourne Health Ltd"
+     },
+     {
+      "searched": "Volga Trading",
+      "matched": "Volga Trading LLC",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1167",
+      "for_client": "Mourne Health Ltd"
+     }
+    ]
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.43,
+    "matter_number": "HR-26-1196"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.43,
+    "approver": "Risk & Conflicts team",
+    "reason": "possible conflict with an existing adverse or related party"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Skipped",
+    "ms": 0.43
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 0.43
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2621",
+  "outcome": "Awaiting approval",
+  "matter_number": "HR-26-1197",
+  "approver": "Risk & Conflicts team",
+  "reason": "possible conflict with an existing adverse or related party",
+  "conflict_hits": 7,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2621"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.25,
+    "hits": [
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1000",
+      "for_client": "Boyne Logistics Ltd"
+     },
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1020",
+      "for_client": "Liffey Retail Group"
+     },
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1037",
+      "for_client": "Boyne Logistics Ltd"
+     },
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1044",
+      "for_client": "Mourne Health Ltd"
+     },
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1056",
+      "for_client": "Boyne Logistics Ltd"
+     },
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1075",
+      "for_client": "Slaney Pharma Ltd"
+     },
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1124",
+      "for_client": "Barrow Energy plc"
+     }
+    ]
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.33,
+    "matter_number": "HR-26-1197"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.33,
+    "approver": "Risk & Conflicts team",
+    "reason": "possible conflict with an existing adverse or related party"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Skipped",
+    "ms": 0.33
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 0.33
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2622",
+  "outcome": "Awaiting approval",
+  "matter_number": "HR-26-1198",
+  "approver": "Supervising partner",
+  "reason": "estimated value over EUR 250,000",
+  "conflict_hits": 0,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2622"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.03
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.36,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.44,
+    "matter_number": "HR-26-1198"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.44,
+    "approver": "Supervising partner",
+    "reason": "estimated value over EUR 250,000"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Skipped",
+    "ms": 0.44
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 0.44
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2623",
+  "outcome": "Returned to requester",
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2623"
+   },
+   {
+    "step": "Validate request",
+    "status": "Failed",
+    "ms": 0.02,
+    "error": "unknown client 'Unknown Client Ltd'"
+   },
+   {
+    "step": "Send rejection email to requester",
+    "status": "Succeeded",
+    "ms": 0.02
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2624",
+  "outcome": "Awaiting approval",
+  "matter_number": "HR-26-1199",
+  "approver": "Supervising partner",
+  "reason": "estimated value over EUR 250,000",
+  "conflict_hits": 0,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2624"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.01
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.3,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.37,
+    "matter_number": "HR-26-1199"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.37,
+    "approver": "Supervising partner",
+    "reason": "estimated value over EUR 250,000"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Skipped",
+    "ms": 0.37
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 0.37
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2625",
+  "outcome": "Approved",
+  "matter_number": "HR-26-1200",
+  "approver": "Auto-approved",
+  "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)",
+  "conflict_hits": 0,
+  "document": {
+   "template_version": "1.3.0",
+   "clauses": 8
+  },
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2625"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.3,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.36,
+    "matter_number": "HR-26-1200"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.37,
+    "approver": "Auto-approved",
+    "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Succeeded",
+    "ms": 8.32,
+    "template_version": "1.3.0",
+    "clauses": 8
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 8.33
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2626",
+  "outcome": "Awaiting approval",
+  "matter_number": "HR-26-1201",
+  "approver": "Supervising partner",
+  "reason": "matter type needs partner sign-off",
+  "conflict_hits": 0,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2626"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.03
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.55,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.64,
+    "matter_number": "HR-26-1201"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.64,
+    "approver": "Supervising partner",
+    "reason": "matter type needs partner sign-off"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Skipped",
+    "ms": 0.64
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 0.64
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2627",
+  "outcome": "Approved",
+  "matter_number": "HR-26-1202",
+  "approver": "Auto-approved",
+  "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)",
+  "conflict_hits": 0,
+  "document": {
+   "template_version": "1.3.0",
+   "clauses": 7
+  },
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2627"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.33,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.4,
+    "matter_number": "HR-26-1202"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.4,
+    "approver": "Auto-approved",
+    "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Succeeded",
+    "ms": 8.26,
+    "template_version": "1.3.0",
+    "clauses": 7
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 8.27
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2628",
+  "outcome": "Approved",
+  "matter_number": "HR-26-1203",
+  "approver": "Auto-approved",
+  "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)",
+  "conflict_hits": 0,
+  "document": {
+   "template_version": "1.3.0",
+   "clauses": 7
+  },
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2628"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.03
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.35,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.44,
+    "matter_number": "HR-26-1203"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.44,
+    "approver": "Auto-approved",
+    "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Succeeded",
+    "ms": 8.2,
+    "template_version": "1.3.0",
+    "clauses": 7
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 8.21
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2629",
+  "outcome": "Approved",
+  "matter_number": "HR-26-1204",
+  "approver": "Auto-approved",
+  "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)",
+  "conflict_hits": 0,
+  "document": {
+   "template_version": "1.3.0",
+   "clauses": 7
+  },
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2629"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.36,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.44,
+    "matter_number": "HR-26-1204"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.44,
+    "approver": "Auto-approved",
+    "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Succeeded",
+    "ms": 8.2,
+    "template_version": "1.3.0",
+    "clauses": 7
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 8.21
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2630",
+  "outcome": "Awaiting approval",
+  "matter_number": "HR-26-1205",
+  "approver": "Supervising partner",
+  "reason": "estimated value over EUR 250,000",
+  "conflict_hits": 0,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2630"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.45,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.53,
+    "matter_number": "HR-26-1205"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.53,
+    "approver": "Supervising partner",
+    "reason": "estimated value over EUR 250,000"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Skipped",
+    "ms": 0.53
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 0.53
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2631",
+  "outcome": "Approved",
+  "matter_number": "HR-26-1206",
+  "approver": "Auto-approved",
+  "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)",
+  "conflict_hits": 0,
+  "document": {
+   "template_version": "1.3.0",
+   "clauses": 7
+  },
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2631"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.37,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.44,
+    "matter_number": "HR-26-1206"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.44,
+    "approver": "Auto-approved",
+    "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Succeeded",
+    "ms": 8.09,
+    "template_version": "1.3.0",
+    "clauses": 7
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 8.1
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2632",
+  "outcome": "Awaiting approval",
+  "matter_number": "HR-26-1207",
+  "approver": "Risk & Conflicts team",
+  "reason": "possible conflict with an existing adverse or related party",
+  "conflict_hits": 7,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2632"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.27,
+    "hits": [
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1000",
+      "for_client": "Boyne Logistics Ltd"
+     },
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1020",
+      "for_client": "Liffey Retail Group"
+     },
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1037",
+      "for_client": "Boyne Logistics Ltd"
+     },
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1044",
+      "for_client": "Mourne Health Ltd"
+     },
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1056",
+      "for_client": "Boyne Logistics Ltd"
+     },
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1075",
+      "for_client": "Slaney Pharma Ltd"
+     },
+     {
+      "searched": "Kestrel Analytics Ltd",
+      "matched": "Kestrel Analytics Ltd",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1124",
+      "for_client": "Barrow Energy plc"
+     }
+    ]
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.36,
+    "matter_number": "HR-26-1207"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.36,
+    "approver": "Risk & Conflicts team",
+    "reason": "possible conflict with an existing adverse or related party"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Skipped",
+    "ms": 0.36
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 0.36
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2633",
+  "outcome": "Approved",
+  "matter_number": "HR-26-1208",
+  "approver": "Auto-approved",
+  "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)",
+  "conflict_hits": 0,
+  "document": {
+   "template_version": "1.3.0",
+   "clauses": 7
+  },
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2633"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.35,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.42,
+    "matter_number": "HR-26-1208"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.42,
+    "approver": "Auto-approved",
+    "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Succeeded",
+    "ms": 8.1,
+    "template_version": "1.3.0",
+    "clauses": 7
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 8.1
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2634",
+  "outcome": "Awaiting approval",
+  "matter_number": "HR-26-1209",
+  "approver": "Supervising partner",
+  "reason": "matter type needs partner sign-off",
+  "conflict_hits": 0,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2634"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.42,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.5,
+    "matter_number": "HR-26-1209"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.5,
+    "approver": "Supervising partner",
+    "reason": "matter type needs partner sign-off"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Skipped",
+    "ms": 0.51
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 0.51
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2635",
+  "outcome": "Approved",
+  "matter_number": "HR-26-1210",
+  "approver": "Auto-approved",
+  "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)",
+  "conflict_hits": 0,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2635"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.31,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.39,
+    "matter_number": "HR-26-1210"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.39,
+    "approver": "Auto-approved",
+    "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Failed",
+    "ms": 8.08,
+    "error": "New York law with personal data needs the Data Protection team's review (EU transfer terms). Choose an EU/UK law or untick personal data and refer."
+   },
+   {
+    "step": "Post to MIG support channel",
+    "status": "Succeeded",
+    "ms": 8.08
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 8.08
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2636",
+  "outcome": "Approved",
+  "matter_number": "HR-26-1211",
+  "approver": "Auto-approved",
+  "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)",
+  "conflict_hits": 0,
+  "document": {
+   "template_version": "1.3.0",
+   "clauses": 7
+  },
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2636"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.42,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.51,
+    "matter_number": "HR-26-1211"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.51,
+    "approver": "Auto-approved",
+    "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Succeeded",
+    "ms": 8.16,
+    "template_version": "1.3.0",
+    "clauses": 7
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 8.17
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2637",
+  "outcome": "Approved",
+  "matter_number": "HR-26-1212",
+  "approver": "Auto-approved",
+  "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)",
+  "conflict_hits": 0,
+  "document": {
+   "template_version": "1.3.0",
+   "clauses": 7
+  },
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2637"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.36,
+    "hits": []
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.45,
+    "matter_number": "HR-26-1212"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.45,
+    "approver": "Auto-approved",
+    "reason": "standard NDA on approved template (10% sampled by Knowledge Lawyer)"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Succeeded",
+    "ms": 8.08,
+    "template_version": "1.3.0",
+    "clauses": 7
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 8.08
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2638",
+  "outcome": "Awaiting approval",
+  "matter_number": "HR-26-1213",
+  "approver": "Risk & Conflicts team",
+  "reason": "possible conflict with an existing adverse or related party",
+  "conflict_hits": 2,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2638"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.29,
+    "hits": [
+     {
+      "searched": "Volga Trading LLC",
+      "matched": "Volga Trading LLC",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1087",
+      "for_client": "Mourne Health Ltd"
+     },
+     {
+      "searched": "Volga Trading LLC",
+      "matched": "Volga Trading LLC",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1167",
+      "for_client": "Mourne Health Ltd"
+     }
+    ]
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.38,
+    "matter_number": "HR-26-1213"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.38,
+    "approver": "Risk & Conflicts team",
+    "reason": "possible conflict with an existing adverse or related party"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Skipped",
+    "ms": 0.38
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 0.38
+   }
+  ]
+ },
+ {
+  "request_id": "REQ-2639",
+  "outcome": "Awaiting approval",
+  "matter_number": "HR-26-1214",
+  "approver": "Risk & Conflicts team",
+  "reason": "possible conflict with an existing adverse or related party",
+  "conflict_hits": 2,
+  "document": null,
+  "steps": [
+   {
+    "step": "When an intake form is submitted",
+    "status": "Succeeded",
+    "ms": 0.0,
+    "request_id": "REQ-2639"
+   },
+   {
+    "step": "Validate request",
+    "status": "Succeeded",
+    "ms": 0.02
+   },
+   {
+    "step": "Conflict check",
+    "status": "Succeeded",
+    "ms": 0.27,
+    "hits": [
+     {
+      "searched": "Volga Trading",
+      "matched": "Volga Trading LLC",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1087",
+      "for_client": "Mourne Health Ltd"
+     },
+     {
+      "searched": "Volga Trading",
+      "matched": "Volga Trading LLC",
+      "score": 1.0,
+      "role": "Adverse party",
+      "matter": "HR-26-1167",
+      "for_client": "Mourne Health Ltd"
+     }
+    ]
+   },
+   {
+    "step": "Create matter row (Dataverse)",
+    "status": "Succeeded",
+    "ms": 0.34,
+    "matter_number": "HR-26-1214"
+   },
+   {
+    "step": "Route approval",
+    "status": "Succeeded",
+    "ms": 0.34,
+    "approver": "Risk & Conflicts team",
+    "reason": "possible conflict with an existing adverse or related party"
+   },
+   {
+    "step": "Generate NDA draft",
+    "status": "Skipped",
+    "ms": 0.34
+   },
+   {
+    "step": "Notify requester (Outlook)",
+    "status": "Succeeded",
+    "ms": 0.34
+   }
+  ]
+ }
+]
